@@ -8,7 +8,6 @@ Run it with the following command:
 Start filling the DB manually with the following SQL commands
 ```
 INSERT INTO projects (name, description, start_date, end_date, is_published, organisation, role) VALUES ('Portfolio', 'A Portfolio which shows my Work.', '2026-12-01', null, TRUE, 'Private', 'Architect');
-INSERT INTO projects (name, description, start_date, end_date, is_published, organisation, role) VALUES ('Portfolio', 'A Portfolio which shows my Work.', '2026-12-01’, NONE, TRUE, 'Private', 'Architect');
 INSERT INTO tags (name) VALUES ('Fullstack');
 INSERT INTO skills (name) VALUES ('Software Engineering');
 INSERT INTO technologies (name) VALUES ('Python');
