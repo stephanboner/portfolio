@@ -1,7 +1,7 @@
-from sqlalchemy import Text, Boolean, Date, Table, Column, Integer, ForeignKey, Identity, CheckConstraint, UniqueConstraint, text
+from sqlalchemy import Text, Boolean, Date, DateTime, Table, Column, Integer, ForeignKey, Identity, CheckConstraint, UniqueConstraint, text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from datetime import date
+from datetime import date, datetime
 
 from .database import Base
 
@@ -78,6 +78,7 @@ class Project(Base):
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
     organisation: Mapped[str | None] = mapped_column(Text, nullable=True)
     role: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
     
     #Relationships
     images: Mapped[list["ProjectImage"]] = relationship(back_populates="project", order_by="ProjectImage.position")
