@@ -3,3 +3,4 @@ backend/.venv/
 backend/__pycache__/
 backend/src/portfolio_backend/__pycache__/
 backend/alembic/__pycache__/
+tests/__pycache__/

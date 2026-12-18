@@ -1,0 +1,67 @@
+import pytest
+from datetime import date
+from sqlalchemy.exc import IntegrityError
+
+from portfolio_backend.models import Project, Tag, ProjectImage
+
+
+def test_insert_project(db_session):
+    project = Project(
+        name="Integration Test",
+        description="Testing database persistence",
+        start_date=date(2026, 1, 1)
+    )
+
+    db_session.add(project)
+    db_session.flush()
+
+    assert project.id is not None
+    assert project.is_published is False
+    assert project.updated_at is not None
+
+def test_duplicate_tag(db_session):
+    tag1 = Tag(name="Python")
+    tag2 = Tag(name="Python")
+
+    db_session.add(tag1)
+    db_session.flush()
+
+    db_session.add(tag2)
+
+    with pytest.raises(IntegrityError):
+        db_session.flush()
+
+def test_wrong_end_date(db_session):
+    start_date = date(2026, 9, 1)
+    end_date = date(2026, 8, 1)
+
+    project = Project(
+        name="Enddate Test",
+        description="Testing the enddate",
+        start_date=start_date,
+        end_date=end_date
+    )
+
+    db_session.add(project)
+    with pytest.raises(IntegrityError):
+        db_session.flush()
+
+
+def test_invalid_image_position(db_session):
+    project = Project(
+        name="Enddate Test",
+        description="Testing the enddate",
+        start_date=date(2026, 1, 1)
+    )
+
+    image = ProjectImage(
+        blob_path="path://",
+        position=6
+    )
+
+    project.images.append(image)
+
+    db_session.add(project)
+    
+    with pytest.raises(IntegrityError):
+        db_session.flush()
