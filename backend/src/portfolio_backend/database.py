@@ -17,4 +17,4 @@ database_url = URL.create(
     database=settings.POSTGRES_DB
 )
 
-engine = create_engine(database_url, echo=True)
+engine = create_engine(database_url, echo=False)
