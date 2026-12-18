@@ -40,3 +40,27 @@ tag_id INT NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
 project_id INT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
 PRIMARY KEY(tag_id, project_id)
 );
+
+CREATE TABLE IF NOT EXISTS technologies(
+id  INT     GENERATED ALWAYS AS IDENTITY,
+name TEXT NOT NULL UNIQUE,
+PRIMARY KEY(id)
+);
+
+CREATE TABLE IF NOT EXISTS project_technologies(
+technology_id INT NOT NULL REFERENCES technologies(id) ON DELETE CASCADE,
+project_id INT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+PRIMARY KEY(technology_id, project_id)
+);
+
+CREATE TABLE IF NOT EXISTS skills(
+id  INT     GENERATED ALWAYS AS IDENTITY,
+name TEXT NOT NULL UNIQUE,
+PRIMARY KEY(id)
+);
+
+CREATE TABLE IF NOT EXISTS project_skills(
+skill_id INT NOT NULL REFERENCES skills(id) ON DELETE CASCADE,
+project_id INT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+PRIMARY KEY(skill_id, project_id)
+);
