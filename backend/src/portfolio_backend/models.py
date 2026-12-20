@@ -86,6 +86,11 @@ class Project(Base):
     tags: Mapped[list["Tag"]] = relationship(secondary=project_tags, back_populates="projects")
     technologies: Mapped[list["Technology"]] = relationship(secondary=project_technologies, back_populates="projects")
     skills: Mapped[list["Skill"]] = relationship(secondary=project_skills, back_populates="projects")
+    cover_image: Mapped["ProjectImage | None"] = relationship(
+        primaryjoin="and_(Project.id == ProjectImage.project_id, ProjectImage.position == 1)",
+        uselist=False,
+        viewonly=True
+        )
 
     #Representation
     def __repr__(self) -> str:

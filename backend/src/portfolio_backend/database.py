@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, URL
 from .config import settings
 
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Session
 
 
 class Base(DeclarativeBase):
@@ -18,3 +18,7 @@ database_url = URL.create(
 )
 
 engine = create_engine(database_url, echo=False)
+
+def get_db():
+    with Session(engine) as session:
+        yield session

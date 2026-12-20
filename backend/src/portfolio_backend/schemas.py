@@ -1,0 +1,45 @@
+from pydantic import BaseModel, ConfigDict, field_validator
+from datetime import date
+
+class ImageResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    blob_path: str
+    title: str | None
+    alt_text: str | None
+    position: int
+
+
+class LinkResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    url: str
+    description: str
+
+
+class ProjectSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    description: str
+    start_date: date
+    end_date: date | None
+    organisation: str | None
+    tags: list[str]
+    technologies: list[str]
+    skills: list[str]
+    cover_image: ImageResponse | None
+
+    @field_validator("tags", "technologies", "skills", mode="before")
+    @classmethod
+    def extract_names(cls, value):
+        return [
+            item if isinstance(item, str) else item.name
+            for item in value
+        ]
+
+    
+class ProjectDetail(ProjectSummary):
+    images: list[ImageResponse]
+    links: list[LinkResponse]

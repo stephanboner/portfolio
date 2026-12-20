@@ -1,0 +1,100 @@
+from fastapi import FastAPI, Depends, HTTPException, Query
+from sqlalchemy.orm import Session, selectinload
+from sqlalchemy import text, select, or_
+from typing import Annotated
+
+from .database import get_db
+from .models import Project, Tag, Skill, Technology
+from .schemas import ProjectSummary, ProjectDetail,
+
+app = FastAPI(version='1.0.0')
+
+@app.get("/health")
+def return_health():
+    return {"status" : "ok"}
+
+@app.get("/health/db")
+def database_health(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    return {"status": "ok"}
+
+@app.get("/projects", response_model=list[ProjectSummary])
+def get_projects(
+    db: Session = Depends(get_db),
+    tags: Annotated[list[str] | None, Query()] = None,
+    technologies: Annotated[list[str] | None, Query()] = None,
+    skills: Annotated[list[str] | None, Query()] = None,
+    search: Annotated[str | None, Query()] = None
+):
+    statement = select(Project).where(Project.is_published.is_(True)).options(
+        selectinload(Project.cover_image),
+        selectinload(Project.skills),
+        selectinload(Project.tags),
+        selectinload(Project.technologies)
+    ).order_by(Project.start_date.desc())
+
+    if tags:
+        statement = statement.where(
+            Project.tags.any(Tag.name.in_(tags))
+        )
+    if technologies:
+        statement = statement.where(
+            Project.technologies.any(Technology.name.in_(technologies))
+        )
+    if skills:
+        statement = statement.where(
+            Project.skills.any(Skill.name.in_(skills))
+        )
+
+    if search:
+        pattern = f"%{search}%"
+        statement = statement.where(
+            or_(
+                Project.name.ilike(pattern),
+                Project.description.ilike(pattern),
+                Project.organisation.ilike(pattern),
+                Project.role.ilike(pattern)
+            )
+        )
+
+    return db.scalars(statement).all()
+
+@app.get("/projects/{project_id}", response_model=ProjectDetail)
+def get_project(project_id: int, db: Session = Depends(get_db)):
+    statement = select(Project).where(
+        Project.id == project_id, Project.is_published.is_(True)
+    ).options(
+        selectinload(Project.images),
+        selectinload(Project.links),
+        selectinload(Project.skills),
+        selectinload(Project.tags),
+        selectinload(Project.technologies)
+    )
+    project = db.execute(statement).scalar_one_or_none()
+    if project is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Project not found"
+        )
+    return project
+
+@app.get("/tags", response_model=list[str])
+def get_tags(db: Session = Depends(get_db)):
+    statement = select(Tag.name).where(
+        Tag.projects.any(Project.is_published.is_(True))
+        ).order_by(Tag.name)
+    return db.scalars(statement).all()
+    
+@app.get("/skills", response_model=list[str])
+def get_skills(db: Session = Depends(get_db)):
+    statement = select(Skill.name).where(
+        Skill.projects.any(Project.is_published.is_(True))
+        ).order_by(Skill.name)
+    return db.scalars(statement).all()
+
+@app.get("/technologies", response_model=list[str])
+def get_technologies(db: Session = Depends(get_db)):
+    statement = select(Technology.name).where(
+        Technology.projects.any(Project.is_published.is_(True))
+        ).order_by(Technology.name)
+    return db.scalars(statement).all()
