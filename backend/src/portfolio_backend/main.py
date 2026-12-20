@@ -1,13 +1,27 @@
-from fastapi import FastAPI, Depends, HTTPException, Query
+from fastapi import FastAPI, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import text, select, or_
 from typing import Annotated
+import logging
 
 from .database import get_db
 from .models import Project, Tag, Skill, Technology
 from .schemas import ProjectSummary, ProjectDetail
 
-app = FastAPI(version='1.0.0')
+logger = logging.getLogger(__name__)
+app = FastAPI(version='0.1.0')
+
+@app.exception_handler(OperationalError)
+async def database_exception_handler(
+    request: Request,
+    exc: OperationalError
+):
+    logger.error("Database operation failed", exc_info=exc)
+
+    return JSONResponse(status_code=503,
+                        content={"detail": "Service temporarily unavailable"})
 
 @app.get("/health")
 def return_health():
