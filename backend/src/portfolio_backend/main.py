@@ -5,7 +5,7 @@ from typing import Annotated
 
 from .database import get_db
 from .models import Project, Tag, Skill, Technology
-from .schemas import ProjectSummary, ProjectDetail,
+from .schemas import ProjectSummary, ProjectDetail
 
 app = FastAPI(version='1.0.0')
 
