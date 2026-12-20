@@ -2,7 +2,6 @@
 name = "portfolio-backend"
 version = "0.1.0"
 description = "A backend which drives the portfolio demonstrator"
-readme = "README.md"
 authors = [
     { name = "Stephan Boner", email = "me@stephanboner.ch" }
 ]

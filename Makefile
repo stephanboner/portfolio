@@ -2,7 +2,8 @@
 
 .PHONY: help setup env dependencies up down db-init \
         backend test coverage migrate migrate-test \
-        migrate-baseline migration-check logs
+        migrate-baseline migration-check logs \
+        db-up docker-up docker-down docker-build
 
 help:
 	@echo "Available commands:"
@@ -19,7 +20,7 @@ help:
 setup:
 	$(MAKE) env
 	$(MAKE) dependencies
-	$(MAKE) up
+	$(MAKE) db-up
 	$(MAKE) db-init
 	$(MAKE) migrate
 	$(MAKE) migrate-test
@@ -30,7 +31,7 @@ env:
 	@test -f .env || cp .env.example .env
 
 dependencies:
-	cd backend && uv sync --locked
+	cd backend && uv sync --locked	
 
 up:
 	docker compose up -d --wait
@@ -69,3 +70,15 @@ migration-check:
 
 logs:
 	docker compose logs -f
+
+db-up:
+	docker compose up -d --wait postgres
+
+docker-up:
+	docker compose up -d --build --wait
+
+docker-down:
+	docker compose down
+
+docker-build:
+	docker compose build backend

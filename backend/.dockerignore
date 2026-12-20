@@ -1,0 +1,27 @@
+# Python environment
+.venv/
+.python-version
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+
+# Testing
+tests/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Secrets
+.env
+.env.*
+
+# Build artifacts
+build/
+dist/
+
+# System files
+.DS_Store
+.git/
+
