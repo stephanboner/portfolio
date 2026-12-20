@@ -5,3 +5,6 @@ backend/src/portfolio_backend/__pycache__/
 backend/alembic/__pycache__/
 backend/alembic/versions/__pycache__/
 backend/tests/__pycache__/
+.coverage
+.coverage.*
+backend/htmlcov/
