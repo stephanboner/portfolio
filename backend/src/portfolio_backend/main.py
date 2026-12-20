@@ -1,5 +1,6 @@
-from fastapi import FastAPI, Depends, HTTPException, Query, Request
+from fastapi import FastAPI, Depends, HTTPException, Query, Request, Path
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import text, select, or_
@@ -12,6 +13,13 @@ from .schemas import ProjectSummary, ProjectDetail
 
 logger = logging.getLogger(__name__)
 app = FastAPI(version='0.1.0')
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["*"]
+)
 
 @app.exception_handler(OperationalError)
 async def database_exception_handler(
@@ -35,10 +43,10 @@ def database_health(db: Session = Depends(get_db)):
 @app.get("/projects", response_model=list[ProjectSummary])
 def get_projects(
     db: Session = Depends(get_db),
-    tags: Annotated[list[str] | None, Query()] = None,
-    technologies: Annotated[list[str] | None, Query()] = None,
-    skills: Annotated[list[str] | None, Query()] = None,
-    search: Annotated[str | None, Query()] = None
+    tags: Annotated[list[str] | None, Query(max_length=20)] = None,
+    technologies: Annotated[list[str] | None, Query(max_length=20)] = None,
+    skills: Annotated[list[str] | None, Query(max_length=20)] = None,
+    search: Annotated[str | None, Query(min_length=1, max_length=200)] = None
 ):
     statement = select(Project).where(Project.is_published.is_(True)).options(
         selectinload(Project.cover_image),
@@ -74,7 +82,7 @@ def get_projects(
     return db.scalars(statement).all()
 
 @app.get("/projects/{project_id}", response_model=ProjectDetail)
-def get_project(project_id: int, db: Session = Depends(get_db)):
+def get_project(project_id: Annotated[int, Path(gt=0)], db: Session = Depends(get_db)):
     statement = select(Project).where(
         Project.id == project_id, Project.is_published.is_(True)
     ).options(
