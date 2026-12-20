@@ -1,11 +1,15 @@
 # Portfolio
 
-This is a personal project to demonstrate the personal project portfolio in an attractive and interactive way.
+This is a WebApp to demonstrate the personal project portfolio in an attractive and interactive way.
 
-Run it with the following command:
-```docker compose up -d```
+To get started, make sure you've got docker, docker compose as well as uv installed, type `make setup` and let the worker setup everything. run the app locally with `make backend` and access the api under `https://127.0.0.1:8000/docs`. Find more commands with `make help`.
 
-Start filling the DB manually with the following SQL commands
+
+## Database
+Add some entries into the db for some more fun :)
+```docker compose exec postgres psql -U db_user -d portfolio```
+
+
 ```
 INSERT INTO projects (name, description, start_date, end_date, is_published, organisation, role) VALUES ('Portfolio', 'A Portfolio which shows my Work.', '2026-12-01', null, TRUE, 'Private', 'Architect');
 INSERT INTO tags (name) VALUES ('Fullstack');
