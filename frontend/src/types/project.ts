@@ -10,7 +10,7 @@ export interface ProjectSummary {
     tags: string[];
     technologies: string[];
     skills: string[];
-    coverImage: ImageResponse | null;
+    cover_image: ImageResponse | null;
 }
 
 export interface ImageResponse {

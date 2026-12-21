@@ -3,15 +3,33 @@ import { Link, useParams } from "react-router";
 
 import type { ProjectDetail } from "../types/project";
 import { getProject } from "../api/projects";
+import ProjectPeriod from "../components/ProjectPeriod";
+import ProjectImage from "../components/ProjectImage";
+import BadgeList from "../components/BadgeList";
 
 export default function ProjectDetailPage() {
     const { projectId } = useParams();
+
+    return <ProjectDetailContent key={projectId} />;
+}
+
+function ProjectDetailContent() {
+    const { projectId } = useParams();
     const id = Number(projectId);
+
     const [project, setProject] = useState<ProjectDetail | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    const isValidId = Number.isSafeInteger(id) && id > 0;
 
     useEffect(() => {
+        if (!isValidId) {
+            return;
+        }
+
         const controller = new AbortController();
-        getProject(id , controller.signal)
+
+        getProject(id, controller.signal)
             .then(data => {
                 if (!controller.signal.aborted) {
                     setProject(data);
@@ -20,15 +38,26 @@ export default function ProjectDetailPage() {
             .catch(error => {
                 if (!controller.signal.aborted) {
                     console.error(error);
+                    setError("Could not load project.");
                 }
             });
-        return () => controller.abort();
-    }, [id]);
 
-    if (Number.isNaN(id) || !Number.isSafeInteger(id)) {
+        return () => controller.abort();
+    }, [id, isValidId]);
+
+    if (!isValidId) {
         return (
             <section>
                 <h2>Project not found</h2>
+                <Link to="/">Back to Overview</Link>
+            </section>
+        );
+    }
+
+    if (error) {
+        return (
+            <section>
+                <h2>{error}</h2>
                 <Link to="/">Back to Overview</Link>
             </section>
         );
@@ -38,22 +67,20 @@ export default function ProjectDetailPage() {
         return <p>Loading project...</p>;
     }
 
-    const formatter = new Intl.DateTimeFormat("en-GB", {month: "long",
-        year: "numeric",
-        timeZone: "UTC"
-    });
-
     return (
         <section>
-            <h2>{project?.name}</h2>
+            <h2>{project.name}</h2>
             <p>{project.description}</p>
-            {/* <img src={`${import.meta.env.VITE_IMAGE_BASE_URL}/stephan_quadratisch_komprimiert.jpg`}
-                alt={project.images[0].alt_text ?? project.images[0].title ?? ""} height="20px"/> */}
-            <p>Organisation: {project.organisation}</p>
-            <p>Tags: {project.tags.join(", ")}</p>
-            <p>Technologies: {project.technologies.join(", ")}</p>
-            <p>Skills: {project.skills.join(", ")}</p>
-            <p>Timeframe: {formatter.format(new Date(project.start_date))} - {project.end_date ? formatter.format(new Date(project.end_date)) : "Present"}</p>
+            {project.cover_image?.blob_path && (
+                <ProjectImage image={project.cover_image} />
+            )}   
+            {project.organisation && (
+                <p>Organisation: {project.organisation}</p>
+            )}
+            <BadgeList items={project.tags} variant="tag" />
+            <BadgeList items={project.technologies} variant="technology" />
+            <BadgeList items={project.skills} variant="skill" />
+            <ProjectPeriod start_date={project.start_date} end_date={project.end_date} />
             {project.links.map((link, index) => (
                 <p key={index}>
                     <a href={link.url} target="_blank" rel="noopener noreferrer">

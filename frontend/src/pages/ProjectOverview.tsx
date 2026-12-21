@@ -23,13 +23,16 @@ export default function ProjectOverview() {
             }
             });
         }, 300); // Debounce for 300ms
-        return () => clearTimeout(timer);
+        return () => {
+            clearTimeout(timer);
+            controller.abort(); // Cleanup on unmount or when search changes
+        };
     }, [search]);
 
     return (
-        <main>
+        <section>
             <SearchBar value={search} onChange={setSearch} />
             <ProjectGrid projects={projects} />
-        </main>
-  )
+        </section>
+    );
 }
