@@ -1,4 +1,4 @@
-import type { ProjectSummary, ProjectFilters } from "../types/project";
+import type { ProjectSummary, ProjectFilters, ProjectDetail } from "../types/project";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -20,6 +20,22 @@ export async function getProjects(filters: ProjectFilters = {}, signal?: AbortSi
 
     const response = await fetch(
         `${API_BASE_URL}/projects?${params.toString()}`,
+        { signal: signal }
+    );
+
+    if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    return await response.json();
+}
+
+export async function getProject(
+    projectId: number,
+    signal?: AbortSignal
+): Promise<ProjectDetail> {
+    const response = await fetch(
+        `${API_BASE_URL}/projects/${projectId}`,
         { signal: signal }
     );
 

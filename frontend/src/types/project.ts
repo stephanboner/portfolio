@@ -4,8 +4,8 @@ export interface ProjectSummary {
     id: number;
     name: string;
     description: string;
-    start_date: Date;
-    end_date: Date | null;
+    start_date: string;
+    end_date: string | null;
     organisation: string | null;
     tags: string[];
     technologies: string[];

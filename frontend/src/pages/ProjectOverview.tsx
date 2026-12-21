@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
-import { getProjects } from "./api/projects";
-import type { ProjectSummary } from "./types/project";
-import ProjectGrid from "./components/ProjectGrid";
-import SearchBar from "./components/SearchBar";
+import { getProjects } from "../api/projects";
+import type { ProjectSummary } from "../types/project";
+import ProjectGrid from "../components/ProjectGrid";
+import SearchBar from "../components/SearchBar";
 
 export default function ProjectOverview() {
     const [search, setSearch] = useState("");
@@ -28,7 +28,6 @@ export default function ProjectOverview() {
 
     return (
         <main>
-            <h1>Stephan Boner – Portfolio</h1>
             <SearchBar value={search} onChange={setSearch} />
             <ProjectGrid projects={projects} />
         </main>
