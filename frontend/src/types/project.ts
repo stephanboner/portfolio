@@ -1,3 +1,5 @@
+/* Data Objects - also available on the backend */
+
 export interface ProjectSummary {
     id: number;
     name: string;
@@ -8,11 +10,30 @@ export interface ProjectSummary {
     tags: string[];
     technologies: string[];
     skills: string[];
-    coverImage: CoverImage | null;
+    coverImage: ImageResponse | null;
 }
 
-export interface CoverImage {
+export interface ImageResponse {
     blob_path: string;
     title: string | null;
     alt_text: string | null;
+    position: number;
+}
+
+export interface LinkResponse {
+    url: string;
+    description: string;
+}
+
+export interface ProjectDetail extends ProjectSummary {
+    images: ImageResponse[];
+    links: LinkResponse[];
+}
+
+/* Search Filters */
+export interface ProjectFilters {
+    search?: string;
+    tags?: string[];
+    technologies?: string[];
+    skills?: string[];
 }

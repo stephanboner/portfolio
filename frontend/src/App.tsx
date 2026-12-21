@@ -10,9 +10,21 @@ export default function App() {
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
 
   useEffect(() => {
-        getProjects()
-        .then(setProjects)
-        .catch(console.error);
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      getProjects({ search: search }, controller.signal)
+        .then(data => { //additional check if fetch run successfully but got aborted later, e.g. while processing the answer
+          if (!controller.signal.aborted) {
+            setProjects(data);
+          }
+        })
+        .catch(error => {
+          if (!controller.signal.aborted) {
+            console.error(error);
+          }
+        });
+    }, 300); // Debounce for 300ms
+    return () => clearTimeout(timer);
   }, [search]);
 
   return (
@@ -28,11 +40,7 @@ export default function App() {
 
             <button onClick={() => setSearch("")}>Clear Search</button>
 
-            {projects.filter(project => 
-                project.name.toLowerCase().includes(search.toLowerCase()) ||
-                project.description.toLowerCase().includes(search.toLowerCase()) ||
-                project.tags.some(tag => tag.toLowerCase().includes(search.toLowerCase()))
-            ).map(project => (
+            {projects.map(project => (
                 <ProjectCard project={project} key={project.id}/>
             ))}
 
