@@ -25,6 +25,14 @@ or with the following cURL-Requests
 
 
 TechStack
-- FastAPI
 - Python
+- FastAPI
+- Pydantic
+- SQLAlchemy
 - PostgreSQL
+- Alembic
+- pytest
+- uv
+- Docker
+- Docker Compose
+- Make
