@@ -8,3 +8,5 @@ backend/tests/__pycache__/
 .coverage
 .coverage.*
 backend/htmlcov/
+
+# frontend has its own .gitignore
