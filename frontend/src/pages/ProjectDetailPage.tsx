@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useLocation } from "react-router";
 
 import type { ProjectDetail } from "../types/project";
 import { getProject } from "../api/projects";
@@ -45,11 +45,14 @@ function ProjectDetailContent() {
         return () => controller.abort();
     }, [id, isValidId]);
 
+    const location = useLocation()
+    const linkBack = `/${location.search}`
+
     if (!isValidId) {
         return (
             <section>
                 <h2>Project not found</h2>
-                <Link to="/">Back to Overview</Link>
+                <Link to={linkBack}>Back to Overview</Link>
             </section>
         );
     }
@@ -58,7 +61,7 @@ function ProjectDetailContent() {
         return (
             <section>
                 <h2>{error}</h2>
-                <Link to="/">Back to Overview</Link>
+                <Link to={linkBack}>Back to Overview</Link>
             </section>
         );
     }
@@ -73,7 +76,7 @@ function ProjectDetailContent() {
             <p>{project.description}</p>
             {project.cover_image?.blob_path && (
                 <ProjectImage image={project.cover_image} />
-            )}   
+            )}
             {project.organisation && (
                 <p>Organisation: {project.organisation}</p>
             )}
@@ -88,7 +91,7 @@ function ProjectDetailContent() {
                     </a>
                 </p>
             ))}
-            <Link to="/">Back to Overview</Link>
+            <Link to={linkBack}>Back to Overview</Link>
         </section>
     );
 }

@@ -36,7 +36,7 @@ export async function getProject(
 ): Promise<ProjectDetail> {
     const response = await fetch(
         `${API_BASE_URL}/projects/${projectId}`,
-        { signal: signal }
+        { signal }
     );
 
     if (!response.ok) {

@@ -37,3 +37,5 @@ export interface ProjectFilters {
     technologies?: string[];
     skills?: string[];
 }
+
+export type FilterKey = "tags" | "technologies" | "skills";
