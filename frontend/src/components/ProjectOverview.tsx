@@ -4,9 +4,9 @@ import { useSearchParams } from "react-router";
 import { getProjects } from "../api/projects";
 import { getTags, getTechnologies, getSkills } from "../api/filters";
 import type { ProjectSummary, FilterKey } from "../types/project";
-import ProjectGrid from "../components/ProjectGrid";
-import SearchBar from "../components/SearchBar";
-import FilterGroup from "../components/FilterGroup";
+import ProjectGrid from "./ProjectGrid";
+import SearchBar from "./SearchBar";
+import FilterGroup from "./FilterGroup";
 
 export default function ProjectOverview() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -97,7 +97,8 @@ export default function ProjectOverview() {
     }
 
     return (
-        <section>
+        <section id="projects">
+            <h2>Projects</h2>
             <SearchBar value={search}
                 onChange={handleSearchChange} />
             <button

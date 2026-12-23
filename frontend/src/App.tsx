@@ -1,28 +1,30 @@
 import { Routes, Route } from "react-router";
 
-import ProjectOverview from "./pages/ProjectOverview";
+import Header from "./components/Header"
+import HomePage from "./pages/HomePage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 
 
 export default function App() {
   return (
-    <main>
-      <h1>Stephan Boner – Portfolio</h1>
-
-      <Routes>
-        <Route
-          path="/"
-          element={<ProjectOverview />}
-        />
-        <Route
-          path="/projects/:projectId"
-          element={<ProjectDetailPage />}
-        />
-        <Route
-          path="*"
-          element={<p>Page not found</p>}
-        />
-      </Routes>
-    </main>
+    <>  
+      <Header/>
+      <main>
+        <Routes>
+          <Route
+            path="/"
+            element={<HomePage />}
+          />
+          <Route
+            path="/projects/:projectId"
+            element={<ProjectDetailPage />}
+          />
+          <Route
+            path="*"
+            element={<p>Page not found</p>}
+          />
+        </Routes>
+      </main>
+    </>
   )
 }

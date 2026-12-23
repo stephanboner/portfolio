@@ -1,0 +1,20 @@
+.card {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.description {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-2);
+}
+
+.organisation {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
