@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Colors */
   --color-background: #ffffff;
@@ -23,6 +31,11 @@
   --radius-md: 0.5rem;
   --radius-lg: 1rem;
 
+  /* Fonts */
+  --font-family-base: "Inter", Arial, Helvetica, sans-serif;
+}
+
+#root {
   /* Page Size */
   width: 88%;
   max-width: 1100px;
@@ -35,18 +48,25 @@
   box-sizing: border-box;
 }
 
-body, h1, h2, h3, p {
+body,
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 
-button, input, select, textarea {
-    font: inherit;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-base);
   font-size: 1rem;
   line-height: 1.5;
 }

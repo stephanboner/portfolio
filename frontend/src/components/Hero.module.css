@@ -60,13 +60,39 @@
 
 @media (max-width: 640px) {
     .heroContainer {
-        flex-direction: column-reverse;
-        padding-top: 2rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--spacing-4);
+        row-gap: var(--spacing-2);
+        align-items: center;
+        padding-top: var(--spacing-8);
         padding-bottom: 2.5rem;
-        gap: 1.5rem;
     }
-    
+
+    .textContainer {
+        display: contents;
+    }
+
+    .name {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
     .profileImage {
-        width: 96px;
+        grid-column: 2;
+        grid-row: 1;
+        width: 4.5rem;
+    }
+
+    .headline {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: var(--spacing-2);
+    }
+
+    .description {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: var(--spacing-2);
     }
 }
