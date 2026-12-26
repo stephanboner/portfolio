@@ -58,7 +58,7 @@
     /* scale: 1.3; */
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
     .heroContainer {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;

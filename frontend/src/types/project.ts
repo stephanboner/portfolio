@@ -3,6 +3,7 @@
 export interface ProjectSummary {
     id: number;
     name: string;
+    short_description: string | null;
     description: string;
     start_date: string;
     end_date: string | null;

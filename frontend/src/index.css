@@ -15,6 +15,8 @@
   --color-accent: #e4492c;
   --color-accent-dark: #b5331d;
   --color-accent-light: #ffede6;
+  --color-surface: #f3f4f5;
+
 
   /* Spacing */
   --spacing-1: 0.25rem;
@@ -69,4 +71,8 @@ body {
   font-family: var(--font-family-base);
   font-size: 1rem;
   line-height: 1.5;
+}
+
+li {
+  list-style: none;
 }

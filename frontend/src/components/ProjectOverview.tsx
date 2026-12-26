@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 import { getProjects } from "../api/projects";
 import { getTags, getTechnologies, getSkills } from "../api/filters";
 import type { ProjectSummary, FilterKey } from "../types/project";
-import ProjectGrid from "./ProjectGrid";
+import ProjectList from "./ProjectList";
 import SearchBar from "./SearchBar";
 import FilterGroup from "./FilterGroup";
 
@@ -126,7 +126,7 @@ export default function ProjectOverview() {
             {projectError ? (
                 <p role="alert">{projectError}</p>
             ) : (
-                <ProjectGrid projects={projects} />
+                <ProjectList projects={projects} />
             )}
         </section>
     );
