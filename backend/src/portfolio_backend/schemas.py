@@ -22,6 +22,7 @@ class ProjectSummary(BaseModel):
 
     id: int
     name: str
+    short_description: str | None
     description: str
     start_date: date
     end_date: date | None

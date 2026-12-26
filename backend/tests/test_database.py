@@ -65,3 +65,45 @@ def test_invalid_image_position(db_session):
     
     with pytest.raises(IntegrityError):
         db_session.flush()
+        
+def test_short_description_empty(db_session):
+    project = Project(
+        name="Integration Test",
+        description="Testing short description",
+        start_date=date(2026, 1, 1)
+    )
+
+    db_session.add(project)
+    db_session.flush()
+
+    assert project.id is not None
+    assert project.updated_at is not None
+    assert project.short_description is None
+    
+def test_short_description_200(db_session):
+    project = Project(
+        name="Integration Test",
+        description="Testing short description",
+        start_date=date(2026, 1, 1),
+        short_description="a"*200
+    )
+
+    db_session.add(project)
+    db_session.flush()
+
+    assert project.id is not None
+    assert project.updated_at is not None
+    assert project.short_description is not None
+    
+def test_short_description_201(db_session):
+    project = Project(
+        name="Integration Test",
+        description="Testing short description",
+        start_date=date(2026, 1, 1),
+        short_description="a"*201
+    )
+
+    db_session.add(project)
+
+    with pytest.raises(IntegrityError):
+        db_session.flush()

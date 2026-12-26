@@ -67,11 +67,18 @@ project_skills = Table(
 class Project(Base):
     __tablename__ = "projects"
 
-    __table_args__ = (CheckConstraint("end_date >= start_date"),)
+    __table_args__ = (
+        CheckConstraint("end_date >= start_date"),
+        CheckConstraint(
+            "LENGTH(short_description) <= 200",
+            name="ck_projects_short_description_length"
+        ),
+    )
 
     #Attributes
     id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)
+    short_description: Mapped[str] = mapped_column(Text, nullable=True)
     description: Mapped[str] = mapped_column(Text, nullable=False)
     start_date: Mapped[date] = mapped_column(Date, nullable=False)
     end_date: Mapped[date | None] = mapped_column(Date, nullable=True)
@@ -100,7 +107,10 @@ class Project(Base):
 class ProjectImage(Base):
     __tablename__ = "project_images"
 
-    __table_args__ = (UniqueConstraint("project_id", "position"),CheckConstraint("position BETWEEN 1 AND 5"),)
+    __table_args__ = (
+        UniqueConstraint("project_id", "position"),
+        CheckConstraint("position BETWEEN 1 AND 5"),
+        )
 
     #Attributes
     id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
