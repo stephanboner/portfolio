@@ -60,7 +60,7 @@ function ProjectDetailContent() {
                 {backLink}
                 {!isValidId ? <h1>Project not found</h1>
                     : error ? <p role="alert">{error}</p>
-                    : <p role="status">Loading project…</p>}
+                        : <p role="status">Loading project…</p>}
             </section>
         );
     }
@@ -142,8 +142,13 @@ function ProjectGallery({ images }: { images: ImageResponse[] }) {
             <ProjectImage key={selectedImage.blob_path} image={selectedImage} />
             <figcaption className={styles.caption}>
                 <span aria-live="polite" aria-atomic="true">
-                    {images.length > 1 && `${selectedIndex + 1} / ${images.length}  `}
-                    {selectedImage.title}
+                    {images.length > 1 && (
+                        <div>
+                            <span className={styles.imageNumber}>{`${selectedIndex + 1} / ${images.length}  ·`}
+                            </span>
+                            <span>{selectedImage.title}</span>
+                        </div>
+                    )}
                 </span>
                 {images.length > 1 && (
                     <div>
