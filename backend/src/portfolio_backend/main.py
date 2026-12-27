@@ -49,7 +49,7 @@ def get_projects(
     technologies: Annotated[list[str] | None, Query(max_length=20)] = None,
     skills: Annotated[list[str] | None, Query(max_length=20)] = None,
     search: Annotated[str | None, Query(min_length=1, max_length=200)] = None,
-    collection: Annotated[str | None, Query(max_length=10)] = None,
+    collection: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
 ):
     statement = (
         select(Project)
