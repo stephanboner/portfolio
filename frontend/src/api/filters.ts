@@ -1,4 +1,4 @@
-import type { FilterKey } from "../types/project";
+import type { CollectionResponse, FilterKey } from "../types/project";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -21,4 +21,12 @@ async function getFilterOption(type: FilterKey, signal?: AbortSignal): Promise<s
         throw new Error(`HTTP error: ${response.status}`);
     }
     return await response.json();
+}
+
+export async function getCollections(signal?: AbortSignal): Promise<CollectionResponse[]> {
+    const response = await fetch(`${API_BASE_URL}/collections`, { signal });
+    if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+    }
+    return response.json();
 }

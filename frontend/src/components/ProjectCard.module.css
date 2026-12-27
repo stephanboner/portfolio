@@ -4,7 +4,7 @@
 
 .card>a {
     display: grid;
-    grid-template-columns: 124px minmax(0, 1fr) 240px 24px;
+    grid-template-columns: 124px minmax(0, 1fr) 280px 24px;
     align-items: center;
     gap: var(--spacing-6);
     padding: var(--spacing-6) 0;

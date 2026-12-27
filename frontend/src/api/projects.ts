@@ -5,6 +5,9 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export async function getProjects(filters: ProjectFilters = {}, signal?: AbortSignal): Promise<ProjectSummary[]> {
 
     const params = new URLSearchParams();
+    if (filters.collection) {
+        params.set("collection", filters.collection);
+    }
     if (filters.search) {
         params.append("search", filters.search);
     }

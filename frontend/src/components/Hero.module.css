@@ -35,6 +35,7 @@
     color: var(--color-accent-dark);
     letter-spacing: -0.04em;
     margin-top: var(--spacing-3);
+    text-wrap: balance;
 }
 
 .description {

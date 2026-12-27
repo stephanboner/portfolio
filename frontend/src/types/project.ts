@@ -33,6 +33,7 @@ export interface ProjectDetail extends ProjectSummary {
 
 /* Search Filters */
 export interface ProjectFilters {
+    collection?: string;
     search?: string;
     tags?: string[];
     technologies?: string[];
@@ -40,3 +41,9 @@ export interface ProjectFilters {
 }
 
 export type FilterKey = "tags" | "technologies" | "skills";
+
+export interface CollectionResponse {
+    slug: string;
+    name: string;
+    is_default: boolean;
+}
