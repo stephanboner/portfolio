@@ -7,6 +7,6 @@ interface ProjectPeriodProps {
 
 export default function ProjectPeriod({ start_date, end_date }: ProjectPeriodProps) {
     return (
-        <p>Period: {formatDate(start_date)} - {end_date ? formatDate(end_date) : "Present"}</p>
+        <p>{formatDate(start_date)} – {end_date ? formatDate(end_date) : "Present"}</p>
     );
 }

@@ -8,6 +8,7 @@ export interface ProjectSummary {
     start_date: string;
     end_date: string | null;
     organisation: string | null;
+    role: string | null;
     tags: string[];
     technologies: string[];
     skills: string[];
