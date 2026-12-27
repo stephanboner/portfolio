@@ -43,3 +43,25 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+  frontend:
+    image: portfolio-frontend:1.0.0
+
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_IMAGE_BASE_URL: ${VITE_IMAGE_BASE_URL:-/images}
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
