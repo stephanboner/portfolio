@@ -1,23 +1,22 @@
 from pydantic import BaseModel, ConfigDict, field_validator
 from datetime import date
 
-class ImageResponse(BaseModel):
+class ORMResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
+class ImageResponse(ORMResponse):
     blob_path: str
     title: str | None
     alt_text: str | None
     position: int
 
 
-class LinkResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
+class LinkResponse(ORMResponse):
     url: str
     description: str
 
 
-class ProjectSummary(BaseModel):
+class ProjectSummary(ORMResponse):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
@@ -44,3 +43,9 @@ class ProjectSummary(BaseModel):
 class ProjectDetail(ProjectSummary):
     images: list[ImageResponse]
     links: list[LinkResponse]
+    
+    
+class CollectionResponse(ORMResponse):
+    slug: str
+    name: str
+    is_default: bool

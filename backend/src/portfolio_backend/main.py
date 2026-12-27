@@ -8,8 +8,8 @@ from typing import Annotated
 import logging
 
 from .database import get_db
-from .models import Project, Tag, Skill, Technology
-from .schemas import ProjectSummary, ProjectDetail
+from .models import Project, Tag, Skill, Technology, Collection
+from .schemas import ProjectSummary, ProjectDetail, CollectionResponse
 
 logger = logging.getLogger(__name__)
 app = FastAPI(version='0.1.0')
@@ -46,7 +46,8 @@ def get_projects(
     tags: Annotated[list[str] | None, Query(max_length=20)] = None,
     technologies: Annotated[list[str] | None, Query(max_length=20)] = None,
     skills: Annotated[list[str] | None, Query(max_length=20)] = None,
-    search: Annotated[str | None, Query(min_length=1, max_length=200)] = None
+    search: Annotated[str | None, Query(min_length=1, max_length=200)] = None,
+    collection: Annotated[str | None, Query(max_length=20)] = None
 ):
     statement = select(Project).where(Project.is_published.is_(True)).options(
         selectinload(Project.cover_image),
@@ -119,4 +120,11 @@ def get_technologies(db: Session = Depends(get_db)):
     statement = select(Technology.name).where(
         Technology.projects.any(Project.is_published.is_(True))
         ).order_by(Technology.name)
+    return db.scalars(statement).all()
+
+@app.get("/collections", response_model=list[CollectionResponse])
+def get_collections(db: Session = Depends(get_db)):
+    statement = select(Collection.name).where(
+        Collection.is_published.is_(True).order_by(Collection.position)
+    )
     return db.scalars(statement).all()
