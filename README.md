@@ -1,38 +1,46 @@
 # Portfolio
 
-This is a WebApp to demonstrate the personal project portfolio in an attractive and interactive way.
+A personal portfolio for exploring my projects, the roles I took on and the technologies I used. Visitors can browse curated collections, search projects and share a filtered view by copying its URL.
 
-To get started, make sure you've got docker, docker compose as well as uv installed, type `make setup` and let the worker setup everything. run the app locally with `make backend` and access the api under `https://127.0.0.1:8000/docs`. Find more commands with `make help`.
+## Run locally
 
+Install Docker with Compose, Make and [uv](https://docs.astral.sh/uv/). From the repository root, run
 
-## Database
-Add some entries into the db for some more fun :)
-```docker compose exec postgres psql -U db_user -d portfolio```
-
-
-```
-INSERT INTO projects (name, description, start_date, end_date, is_published, organisation, role) VALUES ('Portfolio', 'A Portfolio which shows my Work.', '2026-12-01', null, TRUE, 'Private', 'Architect');
-INSERT INTO tags (name) VALUES ('Fullstack');
-INSERT INTO skills (name) VALUES ('Software Engineering');
-INSERT INTO technologies (name) VALUES ('Python');
-INSERT INTO project_links (url, description, project_id) VALUES ('https://stephanboner.ch', 'Website URL', 1);
-INSERT INTO project_technologies VALUES (1,1);
-...
+```sh
+make setup
+make docker-up
 ```
 
-or with the following cURL-Requests
-```tbd```
+Open the [portfolio](http://localhost:8080) or explore the [FastAPI docs](http://localhost:8000/docs). Setup creates a local `.env` if needed, migrates the databases and runs the tests. A fresh database starts with an empty project list.
 
+## How it works
 
-TechStack
-- Python
-- FastAPI
-- Pydantic
-- SQLAlchemy
-- PostgreSQL
-- Alembic
-- pytest
-- uv
-- Docker
-- Docker Compose
-- Make
+- **Frontend:** React, TypeScript and Vite. Nginx serves the app and forwards `/api` requests to FastAPI.
+- **Backend:** FastAPI exposes published projects and collections. SQLAlchemy manages PostgreSQL data and Alembic handles schema migrations.
+- **Content:** A Python CLI validates YAML with Pydantic, converts images to WebP and uses content hashes in filenames so browsers can cache images across releases.
+
+## Import projects
+
+Try the [example content](examples/content/) or point Make at a separate content directory with `export CONTENT_DIR=../portfolio-content`.
+
+| Command | Behaviour |
+| --- | --- |
+| `make content-validate` | Checks YAML and images locally, including drafts. |
+| `make content-preview` | Simulates the database import and rolls it back. Skips uploads. |
+| `make content-apply` | Uploads new images for published projects, then commits the database import. |
+
+Only the last step needs Azure when publishing images. Sign in with `az login` using an account with blob write access. Set these values in the root `.env` for a container whose images are publicly readable.
+
+```dotenv
+AZURE_STORAGE_ACCOUNT_URL=https://<account>.blob.core.windows.net
+AZURE_STORAGE_CONTAINER=projects
+VITE_IMAGE_BASE_URL=https://<account>.blob.core.windows.net/projects
+```
+
+Run `make docker-up` again after changing the image URL. Vite embeds it at build time.
+
+The importer matches projects and collections by slug. Removing an entry from YAML leaves it in the database. To hide it, set `is_published: false` and apply again. Previously uploaded blobs remain public.
+
+## Development
+
+Run `make test` for backend tests, `make coverage` for coverage or `make help` for more commands. Stop the stack with `make docker-down`.

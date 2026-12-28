@@ -19,6 +19,9 @@ help:
 	@echo "  make docker-build    Build backend and frontend images"
 	@echo "  make docker-up       Build and start the complete stack"
 	@echo "  make docker-down     Stop and remove containers"
+	@echo "  make content-validate Check YAML and images locally"
+	@echo "  make content-preview  Simulate the import and roll back"
+	@echo "  make content-apply    Upload images and commit the import"
 
 setup:
 	$(MAKE) env
@@ -34,7 +37,7 @@ env:
 	@test -f .env || cp .env.example .env
 
 dependencies:
-	cd backend && uv sync --locked	
+	cd backend && uv sync --locked
 
 up:
 	docker compose up -d --wait
@@ -85,3 +88,18 @@ docker-down:
 
 docker-build:
 	docker compose build backend frontend
+
+
+CONTENT_DIR ?= examples/content
+CONTENT_CLI = uv run --project backend --group content
+
+.PHONY: content-validate content-preview content-apply
+
+content-validate:
+	$(CONTENT_CLI) python -m portfolio_backend.content.cli --content-dir "$(CONTENT_DIR)" --validate
+
+content-preview:
+	$(CONTENT_CLI) --env-file .env python -m portfolio_backend.content.cli --content-dir "$(CONTENT_DIR)" --preview
+
+content-apply:
+	$(CONTENT_CLI) --env-file .env python -m portfolio_backend.content.cli --content-dir "$(CONTENT_DIR)" --apply
