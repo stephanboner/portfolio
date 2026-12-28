@@ -6,6 +6,6 @@ interface ProfileData {
 
 export const profileData: ProfileData = {
     name: "Stephan Boner",
-    headline: "Engineer with a passion for Applied AI",
-    description: "I’m an ETH Zurich engineer working on digital services for the Canton of Graubünden. I’ve co-founded a sports platform, led a telemedicine rollout and built AI prototypes."
+    headline: "Making clever technology useful.",
+    description: "I wrote my first apps in high school, trained neural networks at ETH Zurich and led digital transformation projects in healthcare and government. Along the way, I became fascinated by what makes technology stick."
 }
