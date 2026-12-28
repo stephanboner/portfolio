@@ -1,0 +1,96 @@
+name: portfolio-prod
+
+# The API and the one-off migration job use the same image.
+x-backend: &backend
+  image: portfolio-backend:${IMAGE_TAG:-production}
+  build: ./backend
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+x-database: &database
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: portfolio
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio_admin
+      POSTGRES_PASSWORD: ${PORTFOLIO_ADMIN_PASSWORD:?Set PORTFOLIO_ADMIN_PASSWORD}
+      PORTFOLIO_READER_PASSWORD: ${PORTFOLIO_READER_PASSWORD:?Set PORTFOLIO_READER_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - type: bind
+        source: ./init-reader.sql
+        target: /docker-entrypoint-initdb.d/10-reader.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [database]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "portfolio_admin", "-d", "portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    <<: *backend
+    profiles: [tools]
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      <<: *database
+      POSTGRES_USER: portfolio_admin
+      POSTGRES_PASSWORD: ${PORTFOLIO_ADMIN_PASSWORD:?Set PORTFOLIO_ADMIN_PASSWORD}
+    networks: [database]
+
+  backend:
+    <<: *backend
+    restart: unless-stopped
+    environment:
+      <<: *database
+      POSTGRES_USER: portfolio_reader
+      POSTGRES_PASSWORD: ${PORTFOLIO_READER_PASSWORD:?Set PORTFOLIO_READER_PASSWORD}
+    networks: [api, database]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/db', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 4
+
+  frontend:
+    image: portfolio-frontend:${IMAGE_TAG:-production}
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_IMAGE_BASE_URL: ${VITE_IMAGE_BASE_URL:?Set VITE_IMAGE_BASE_URL}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      api: {}
+      proxy:
+        aliases: [portfolio-web]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/index.html"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+
+networks:
+  proxy:
+    external: true
+    name: portfolio_proxy
+  api:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  postgres_data:
