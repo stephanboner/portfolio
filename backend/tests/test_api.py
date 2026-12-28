@@ -87,6 +87,7 @@ def test_long_search_string():
 
 def test_get_published_project(api_client, db_session):
     project = Project(
+        slug="api-test",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -106,6 +107,7 @@ def test_get_published_project(api_client, db_session):
 
 def test_get_unpublished_project(api_client, db_session):
     project = Project(
+        slug="api-test",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -128,6 +130,7 @@ def test_get_nonexistent_project(api_client):
 
 def test_project_list_excludes_unpublished(api_client, db_session):
     project1 = Project(
+        slug="api-test-1",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -135,6 +138,7 @@ def test_project_list_excludes_unpublished(api_client, db_session):
     )
 
     project2 = Project(
+        slug="api-test-2",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -155,6 +159,7 @@ def test_project_filter_by_tag(api_client, db_session):
     tag2 = Tag(name="Tag 2")
 
     project1 = Project(
+        slug="api-test-1",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -163,6 +168,7 @@ def test_project_filter_by_tag(api_client, db_session):
     )
 
     project2 = Project(
+        slug="api-test-2",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -181,6 +187,7 @@ def test_project_filter_by_tag(api_client, db_session):
 
 def test_project_search(api_client, db_session):
     project1 = Project(
+        slug="api-test-1",
         name="API Test Project Hallo",
         description="Testing the API",
         organisation="Test Org",
@@ -190,6 +197,7 @@ def test_project_search(api_client, db_session):
     )
 
     project2 = Project(
+        slug="api-test-2",
         name="API Test Project",
         description="Testing the API Hallo",
         organisation="Test Org",
@@ -199,6 +207,7 @@ def test_project_search(api_client, db_session):
     )
 
     project3 = Project(
+        slug="api-test-3",
         name="API Test Project",
         description="Testing the API",
         organisation="Test Org Hallo",
@@ -208,6 +217,7 @@ def test_project_search(api_client, db_session):
     )
 
     project4 = Project(
+        slug="api-test-4",
         name="API Test Project",
         description="Testing the API",
         organisation="Test Org",
@@ -217,6 +227,7 @@ def test_project_search(api_client, db_session):
     )
 
     project5 = Project(
+        slug="api-test-5",
         name="API Test Project",
         description="Testing the API",
         organisation="Test Org",
@@ -245,6 +256,7 @@ def test_combined_filters(api_client, db_session):
     skill1 = Skill(name="Skill 1")
     skill2 = Skill(name="Skill 2")
     project1 = Project(
+        slug="api-test-1",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -254,6 +266,7 @@ def test_combined_filters(api_client, db_session):
     )
 
     project2 = Project(
+        slug="api-test-2",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -263,6 +276,7 @@ def test_combined_filters(api_client, db_session):
     )
 
     project3 = Project(
+        slug="api-test-3",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -295,6 +309,7 @@ def test_tags_exclude_unpublished(api_client, db_session):
     tag2 = Tag(name="Tag 2")
 
     project1 = Project(
+        slug="api-test-1",
         name="API Test Project Hallo",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -303,6 +318,7 @@ def test_tags_exclude_unpublished(api_client, db_session):
     )
 
     project2 = Project(
+        slug="api-test-2",
         name="API Test Project",
         description="Testing the API Hallo",
         start_date=date(2026, 1, 1),
@@ -329,6 +345,7 @@ def test_project_cover_image(api_client, db_session):
     )
 
     project = Project(
+        slug="api-test",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -354,6 +371,7 @@ def test_project_without_cover_image(api_client, db_session):
     )
 
     project = Project(
+        slug="api-test",
         name="API Test Project",
         description="Testing the API",
         start_date=date(2026, 1, 1),
@@ -368,7 +386,9 @@ def test_project_without_cover_image(api_client, db_session):
     assert response.status_code == 200
     assert response.json()["cover_image"] is None
 
+
 # New Collection Tests
+
 
 def collection(position=10, *, published=True):
     return Collection(
@@ -381,6 +401,7 @@ def collection(position=10, *, published=True):
 
 def project(year=2025, *, published=True):
     return Project(
+        slug=f"test-{uuid4().hex}",
         name=f"Project {year}",
         description="Example",
         start_date=date(year, 1, 1),

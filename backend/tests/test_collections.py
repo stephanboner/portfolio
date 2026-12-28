@@ -14,7 +14,7 @@ def make_collection(position: int = 1) -> Collection:
 
 
 def make_project(name: str) -> Project:
-    return Project(name=name, description="Test project", start_date=date(2026, 1, 1))
+    return Project(slug=name.lower().replace(" ", "-"), name=name, description="Test project", start_date=date(2026, 1, 1))
 
 
 def assert_constraint(session: Session, name: str) -> None:
