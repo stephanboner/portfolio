@@ -119,7 +119,7 @@ class PortfolioContent(ContentModel):
             for p in c.projects:
                 if p not in project_slugs:
                     raise ValueError(
-                        f"Inexisting project {p.slug} mentioned in collection {c.slug}"
+                        f"Inexisting project {p} mentioned in collection {c.slug}"
                     )
         return self
 
