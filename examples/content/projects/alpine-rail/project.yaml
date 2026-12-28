@@ -1,0 +1,25 @@
+slug: alpine-rail
+name: Alpine Rail
+short_description: A departure board that flags connections at risk when a train runs late.
+description: |
+  A delay of four minutes means little without knowing how much time a passenger needs to change platforms.
+
+  I built a route view that subtracts the minimum transfer time from the predicted connection window. When live data is missing, it labels the time as scheduled.
+organisation: Example Transit Lab
+role: Full-stack engineer
+start_date: 2025-01-01
+end_date: 2025-06-30
+is_published: true
+tags: [Mobility, Web]
+technologies: [React, FastAPI, PostgreSQL]
+skills: [Software Architecture, Data Visualisation]
+images:
+  - file: board.png
+    title: Departure board
+    alt_text: Three departures from Chur with platform numbers and delays.
+  - file: connection.png
+    title: Transfer window
+    alt_text: Six minutes available for a four-minute transfer in Landquart.
+links:
+  - url: https://gtfs.org/
+    description: Transit data standard

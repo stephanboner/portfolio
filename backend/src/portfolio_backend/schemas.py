@@ -26,6 +26,7 @@ class ProjectSummary(ORMResponse):
     start_date: date
     end_date: date | None
     organisation: str | None
+    role: str | None
     tags: list[str]
     technologies: list[str]
     skills: list[str]

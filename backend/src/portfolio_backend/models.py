@@ -13,6 +13,7 @@ from sqlalchemy import (
     text,
     func,
     Index,
+    String,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -81,15 +82,17 @@ class Project(Base):
     __tablename__ = "projects"
 
     __table_args__ = (
-        CheckConstraint("end_date >= start_date"),
+        CheckConstraint("end_date >= start_date", name="ck_end_date_not_before_start"),
         CheckConstraint(
             "LENGTH(short_description) <= 200",
             name="ck_projects_short_description_length",
         ),
+        UniqueConstraint("slug", name="uq_project_slug"),
     )
 
     # Attributes
     id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    slug: Mapped[str] = mapped_column(String(100), nullable=False)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     short_description: Mapped[str | None] = mapped_column(Text, nullable=True)
     description: Mapped[str] = mapped_column(Text, nullable=False)
@@ -141,8 +144,8 @@ class ProjectImage(Base):
     __tablename__ = "project_images"
 
     __table_args__ = (
-        UniqueConstraint("project_id", "position"),
-        CheckConstraint("position BETWEEN 1 AND 5"),
+        UniqueConstraint("project_id", "position", name="uq_image_position_per_project"),
+        CheckConstraint("position BETWEEN 1 AND 5", name="ck_image_position_1_to_5"),
     )
 
     # Attributes
@@ -281,7 +284,9 @@ class ProjectCollection(Base):
             deferrable=True,
             initially="IMMEDIATE",
         ),
-        CheckConstraint("position > 0", name="ck_project_collections_position_positive"),
+        CheckConstraint(
+            "position > 0", name="ck_project_collections_position_positive"
+        ),
     )
 
     project_id: Mapped[int] = mapped_column(

@@ -16,6 +16,9 @@ help:
 	@echo "  make migrate         Migrate development database"
 	@echo "  make migrate-test    Migrate test database"
 	@echo "  make logs            Show Docker logs"
+	@echo "  make docker-build    Build backend and frontend images"
+	@echo "  make docker-up       Build and start the complete stack"
+	@echo "  make docker-down     Stop and remove containers"
 
 setup:
 	$(MAKE) env
@@ -81,4 +84,4 @@ docker-down:
 	docker compose down
 
 docker-build:
-	docker compose build backend
+	docker compose build backend frontend

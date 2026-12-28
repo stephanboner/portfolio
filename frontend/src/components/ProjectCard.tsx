@@ -22,8 +22,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <div className={styles.content}>
                     <h3 className={styles.title}>{project.name}</h3>
                     <p className={styles.description}>{project.short_description ?? project.description}</p>
-                    {project.organisation &&
-                        <p className={styles.organisation}>{project.organisation}</p>
+                    {(project.role || project.organisation) &&
+                        <p className={styles.organisation}>{[project.role, project.organisation].filter(Boolean).join(" | ")}</p>
                     }
                 </div>
                 <div className={styles.metadata}>

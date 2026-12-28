@@ -170,8 +170,7 @@
 }
 
 .overview :focus-visible {
-    outline: 2px solid var(--color-accent-dark);
-    outline-offset: 2px;
+    outline: none;
 }
 
 .overview>p {

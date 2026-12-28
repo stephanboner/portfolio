@@ -1,0 +1,11 @@
+collections:
+  - slug: highlights
+    name: Highlights
+    is_default: true
+    is_published: true
+    projects: [document-search, alpine-rail]
+  - slug: engineering
+    name: Software Engineering
+    is_default: false
+    is_published: true
+    projects: [alpine-rail, document-search]
