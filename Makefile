@@ -54,10 +54,10 @@ backend:
 	cd backend && uv run uvicorn portfolio_backend.main:app --reload
 
 test:
-	cd backend && POSTGRES_DB=portfolio_test uv run pytest tests/ -v
+	cd backend && POSTGRES_DB=portfolio_test uv run --group content pytest tests/ -v
 
 coverage:
-	cd backend && POSTGRES_DB=portfolio_test uv run pytest tests/ --cov=portfolio_backend --cov-report=term-missing
+	cd backend && POSTGRES_DB=portfolio_test uv run --group content pytest tests/ --cov=portfolio_backend --cov-report=term-missing
 
 migrate:
 	cd backend && POSTGRES_DB=portfolio uv run alembic upgrade head
