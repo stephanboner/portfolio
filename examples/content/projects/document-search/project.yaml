@@ -1,0 +1,21 @@
+slug: document-search
+name: Field Manual Search
+short_description: A search tool that points maintenance teams to the exact page of a repair manual.
+description: |
+  Technicians often search by part number, while manuals use full component names.
+  I combined keyword and semantic search and kept the page number with every passage.
+
+  The evaluation set includes ambiguous queries and questions the manuals cannot answer.
+  For those cases the interface asks for a model number or shows that no source was found.
+organisation: Example Transit Lab
+role: AI solution engineer
+start_date: 2025-04-01
+end_date: null
+is_published: true
+tags: [Applied AI, Search]
+technologies: [Python, FastAPI, PostgreSQL, pgvector]
+skills: [Requirements Engineering, Retrieval Evaluation]
+images: []
+links:
+  - url: https://github.com/pgvector/pgvector
+    description: Vector search extension

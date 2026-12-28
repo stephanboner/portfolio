@@ -1,0 +1,14 @@
+slug: energy-forecast
+name: Station Energy Forecast
+short_description: A prototype for estimating hourly electricity demand at small stations.
+description: |
+  I am comparing a weather-based forecast with a simple baseline that repeats last week's demand.
+  The next test is a cold spell during a school holiday.
+role: Data analyst
+start_date: 2026-01-01
+is_published: false
+tags: [Applied AI, Energy]
+technologies: [Python]
+skills: [Time Series Analysis]
+images: []
+links: []
