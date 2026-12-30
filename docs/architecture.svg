@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Arial, sans-serif"><title>Portfolio architecture</title>
+<rect x="0" y="0" width="1200" height="780" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="46" y="65" fill="#17191c" font-size="43" font-weight="700" text-anchor="start">Portfolio architecture</text>
+<text x="1150" y="62" fill="#b4361c" font-size="24" font-weight="700" text-anchor="end">stephanboner.ch</text>
+<rect x="27" y="105" width="352" height="634" rx="22" fill="#edf6f2" stroke="none" stroke-width="1.5"/>
+<text x="203" y="163" fill="#166859" font-size="32" font-weight="700" text-anchor="middle">Browse</text>
+<text x="203" y="198" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Website requests</text>
+<rect x="424" y="105" width="352" height="634" rx="22" fill="#f3f4f5" stroke="none" stroke-width="1.5"/>
+<text x="600" y="163" fill="#17191c" font-size="32" font-weight="700" text-anchor="middle">Storage</text>
+<text x="600" y="198" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Shared by both flows</text>
+<rect x="821" y="105" width="352" height="634" rx="22" fill="#fff3ec" stroke="none" stroke-width="1.5"/>
+<text x="997" y="163" fill="#b4361c" font-size="32" font-weight="700" text-anchor="middle">Publish</text>
+<text x="997" y="198" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Local Python CLI</text>
+<rect x="51" y="239" width="304" height="96" rx="14" fill="white" stroke="#d9dede" stroke-width="1.5"/>
+<text x="203" y="278" fill="#17191c" font-size="26" font-weight="700" text-anchor="middle">React app</text>
+<text x="203" y="311" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">TypeScript · Vite</text>
+<rect x="51" y="423" width="304" height="96" rx="14" fill="white" stroke="#d9dede" stroke-width="1.5"/>
+<text x="203" y="462" fill="#17191c" font-size="26" font-weight="700" text-anchor="middle">Caddy + Nginx</text>
+<text x="203" y="495" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">TLS · Static files · Proxy</text>
+<rect x="51" y="603" width="304" height="96" rx="14" fill="white" stroke="#d9dede" stroke-width="1.5"/>
+<text x="203" y="642" fill="#17191c" font-size="26" font-weight="700" text-anchor="middle">FastAPI</text>
+<text x="203" y="675" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Published projects</text>
+<rect x="845" y="239" width="304" height="96" rx="14" fill="white" stroke="#d9dede" stroke-width="1.5"/>
+<text x="997" y="278" fill="#17191c" font-size="26" font-weight="700" text-anchor="middle">Image uploader</text>
+<text x="997" y="311" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Hashed WebP files</text>
+<rect x="845" y="423" width="304" height="96" rx="14" fill="white" stroke="#d9dede" stroke-width="1.5"/>
+<text x="997" y="462" fill="#17191c" font-size="26" font-weight="700" text-anchor="middle">Validate content</text>
+<text x="997" y="495" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">YAML · Pydantic</text>
+<rect x="845" y="603" width="304" height="96" rx="14" fill="white" stroke="#d9dede" stroke-width="1.5"/>
+<text x="997" y="642" fill="#17191c" font-size="26" font-weight="700" text-anchor="middle">SQLAlchemy</text>
+<text x="997" y="675" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Write by slug</text>
+<path d="M203 339 L203 414 m7 -10 L203 414 l-7 -10" stroke="#166859" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="384" fill="#166859" font-size="19" font-weight="700" text-anchor="start">HTTPS</text>
+<path d="M203 523 L203 598 m7 -10 L203 598 l-7 -10" stroke="#166859" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="568" fill="#166859" font-size="19" font-weight="700" text-anchor="start">/api</text>
+<path d="M997 420 L997 340 m-7 10 L997 340 l7 10" stroke="#b4361c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1014" y="384" fill="#b4361c" font-size="19" font-weight="700" text-anchor="start">On apply</text>
+<path d="M997 523 L997 598 m7 -10 L997 598 l-7 -10" stroke="#b4361c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1014" y="568" fill="#b4361c" font-size="19" font-weight="700" text-anchor="start">Import</text>
+<rect x="457" y="239" width="286" height="96" rx="14" fill="#17191c" stroke="none" stroke-width="1.5"/>
+<text x="600" y="278" fill="white" font-size="25" font-weight="700" text-anchor="middle">Azure Blob Storage</text>
+<text x="600" y="311" fill="#dce1e6" font-size="21" font-weight="400" text-anchor="middle">Project images</text>
+<path d="M360 292 L451 292 m-10 7 L451 292 l-10 -7" stroke="#166859" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M840 292 L749 292 m10 -7 L749 292 l10 7" stroke="#b4361c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="275" fill="#166859" font-size="18" font-weight="700" text-anchor="middle">GET</text>
+<text x="795" y="275" fill="#b4361c" font-size="18" font-weight="700" text-anchor="middle">PUT</text>
+<rect x="457" y="603" width="286" height="96" rx="14" fill="#17191c" stroke="none" stroke-width="1.5"/>
+<text x="600" y="642" fill="white" font-size="25" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<text x="600" y="675" fill="#dce1e6" font-size="21" font-weight="400" text-anchor="middle">Project data</text>
+<path d="M360 656 L451 656 m-10 7 L451 656 l-10 -7" stroke="#166859" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M840 656 L749 656 m10 -7 L749 656 l10 7" stroke="#b4361c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="639" fill="#166859" font-size="18" font-weight="700" text-anchor="middle">Read</text>
+<text x="795" y="639" fill="#b4361c" font-size="18" font-weight="700" text-anchor="middle">SSH</text>
+<text x="600" y="446" fill="#17191c" font-size="24" font-weight="700" text-anchor="middle">Preview mode</text>
+<text x="600" y="481" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">Skip image uploads</text>
+<text x="600" y="511" fill="#50575e" font-size="21" font-weight="400" text-anchor="middle">and roll back writes.</text>
+</svg>

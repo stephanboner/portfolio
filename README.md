@@ -2,6 +2,10 @@
 
 A personal portfolio for exploring my projects, the roles I took on and the technologies I used. Visitors can browse curated collections, search projects and share a filtered view by copying its URL.
 
+**[Explore the live portfolio ↗](https://stephanboner.ch/)**
+
+[![Stephan Boner’s homepage showing the Smart Earbuds and friendsracket projects](docs/portfolio-home.jpg)](https://stephanboner.ch/)
+
 ## Run locally
 
 Install Docker with Compose, Make and [uv](https://docs.astral.sh/uv/). From the repository root, run
@@ -13,7 +17,11 @@ make docker-up
 
 Open the [portfolio](http://localhost:8080) or explore the [FastAPI docs](http://localhost:8000/docs). Setup creates a local `.env` if needed, migrates the databases and runs the tests. A fresh database starts with an empty project list.
 
-## How it works
+## Architecture
+
+![The browser reads projects through FastAPI and loads images directly from Azure. The local CLI uploads images to Azure and writes to PostgreSQL over SSH.](docs/architecture.svg)
+
+Caddy terminates HTTPS on the Hetzner server. The browser fetches images directly from Azure Blob Storage. Publishing runs on my laptop through a temporary SSH tunnel to PostgreSQL, so content updates need no frontend rebuild.
 
 - **Frontend:** React, TypeScript and Vite. Nginx serves the app and forwards `/api` requests to FastAPI.
 - **Backend:** FastAPI exposes published projects and collections. SQLAlchemy manages PostgreSQL data and Alembic handles schema migrations.
@@ -45,5 +53,6 @@ The importer matches projects and collections by slug. Removing an entry from YA
 
 Run `make test` for backend tests, `make coverage` for coverage or `make help` for more commands. Stop the stack with `make docker-down`.
 
-## Productive Deployment
-Follow the steps descriped in [deploy.md](deploy.md)
+## Deployment
+
+See the [deployment guide](deploy.md) for Azure storage, server setup and publishing over SSH.
