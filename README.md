@@ -44,3 +44,6 @@ The importer matches projects and collections by slug. Removing an entry from YA
 ## Development
 
 Run `make test` for backend tests, `make coverage` for coverage or `make help` for more commands. Stop the stack with `make docker-down`.
+
+## Productive Deployment
+Follow the steps descriped in [deploy.md](deploy.md)

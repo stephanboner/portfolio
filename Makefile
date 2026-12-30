@@ -22,6 +22,9 @@ help:
 	@echo "  make content-validate Check YAML and images locally"
 	@echo "  make content-preview  Simulate the import and roll back"
 	@echo "  make content-apply    Upload images and commit the import"
+	@echo "  make production-setup    Create production importer role"
+	@echo "  make production-preview  Preview production import"
+	@echo "  make production-apply    Publish production content"
 
 setup:
 	$(MAKE) env
@@ -103,3 +106,6 @@ content-preview:
 
 content-apply:
 	$(CONTENT_CLI) --env-file .env python -m portfolio_backend.content.cli --content-dir "$(CONTENT_DIR)" --apply
+
+
+include deploy/production.mk
